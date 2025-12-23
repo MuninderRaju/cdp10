@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TET CDP Quiz - Part 10</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Arial, sans-serif; background: #e0f2f1; padding: 20px; line-height: 1.6; }
+        .container { max-width: 900px; margin: 0 auto; background: white; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); overflow: hidden; }
+        .header { background: linear-gradient(135deg, #00796b, #4db6ac); color: white; padding: 25px; text-align: center; }
+        .timer-bar { background: #b2dfdb; padding: 15px; display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #80cbc4; position: sticky; top: 0; z-index: 100; }
+        .quiz-body { padding: 25px; }
+        .question-card { margin-bottom: 30px; padding: 20px; border: 1px solid #eee; border-radius: 10px; background: #fff; border-left: 5px solid #00796b; }
+        .question-text { font-size: 1.1rem; font-weight: 600; margin-bottom: 15px; color: #333; }
+        .option-item { margin-bottom: 10px; }
+        .option-item label { display: block; padding: 12px; border: 1px solid #ddd; border-radius: 8px; cursor: pointer; transition: 0.3s; }
+        .option-item label:hover { background: #e0f2f1; border-color: #00796b; }
+        #submit-btn { width: 100%; padding: 15px; background: #00796b; color: white; border: none; border-radius: 8px; font-size: 1.2rem; cursor: pointer; font-weight: bold; }
+        #result-section { display: none; padding: 30px; text-align: center; }
+        .score-circle { width: 150px; height: 150px; border-radius: 50%; background: #00796b; color: white; display: flex; align-items: center; justify-content: center; font-size: 2.2rem; margin: 20px auto; font-weight: bold; }
+        .review-card { padding: 20px; margin-bottom: 20px; border-radius: 10px; text-align: left; border: 1px solid #ddd; }
+        .correct-card { border-left: 5px solid #28a745; background: #f4fff6; }
+        .wrong-card { border-left: 5px solid #dc3545; background: #fff5f5; }
+        .footer { background: #333; color: white; padding: 20px; text-align: center; font-size: 0.9rem; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h1>TET CDP Quiz - Part 10</h1>
+        <p>మూర్తిమత్వ రకాలు & వికాస దశల సమగ్ర పరీక్ష</p>
+    </div>
+
+    <div class="timer-bar">
+        <div id="timer" style="font-weight: bold; color: #004d40; font-size: 1.2rem;">Time Left: 30:00</div>
+        <div id="q-counter">Questions: 30</div>
+    </div>
+
+    <div class="quiz-body" id="quiz-area">
+        <form id="quizForm">
+            <div id="questions-container"></div>
+            <button type="button" id="submit-btn" onclick="submitQuiz()">Submit Grand Test</button>
+        </form>
+    </div>
+
+    <div id="result-section">
+        <h2 style="color: #00796b;">పదో భాగం పూర్తయింది! మీ స్కోరు:</h2>
+        <div class="score-circle" id="score-val">0%</div>
+        <p id="marks-summary" style="margin-bottom: 20px; font-size: 1.2rem;"></p>
+        <div id="review-container"></div>
+        <button onclick="location.reload()" style="padding: 10px 20px; cursor:pointer; background:#333; color:white; border:none; border-radius:5px;">Restart Quiz</button>
+    </div>
+
+    <div class="footer">
+        <p><strong>Prepared by: A Muninder Raju</strong></p>
+        <p>GHM CHINCHOLI B, District Nirmal</p>
+    </div>
+</div>
+
+<script>
+    const questions = [
+        {
+            q: "హెర్మాన్ రోషాక్ రూపొందించిన 'మసి మరకల పరీక్ష' ఏ రకానికి చెందిన మూర్తిమత్వ మాపనం?",
+            options: ["ప్రక్షేపక పద్ధతి", "అప్రక్షేపక పద్ధతి", "నిర్దేశిత పద్ధతి", "పరిశీలన పద్ధతి"],
+            correct: 0
+        },
+        {
+            q: "ఎరిక్సన్ మనోసాంఘిక వికాస సిద్ధాంతం ప్రకారం, 'గుర్తింపు vs పాత్ర సందిగ్ధత' ఏ దశలో కనిపిస్తుంది?",
+            options: ["బాల్య దశ", "కౌమార దశ", "వయోజన దశ", "శైశవ దశ"],
+            correct: 1
+        },
+        {
+            q: "క్రిష్మర్ వర్గీకరణ ప్రకారం, పొట్టిగా, లావుగా, ఆనందంగా ఉండే వ్యక్తులు ఏ రకానికి చెందినవారు?",
+            options: ["అస్థెనిక్ రకం", "పిక్నిక్ రకం", "అథ్లెటిక్ రకం", "డిస్ ప్లాస్టిక్ రకం"],
+            correct: 1
+        },
+        {
+            q: "ప్రేరణ సిద్ధాంతాలలో 'ప్రేరక తగ్గింపు సిద్ధాంతాన్ని' (Drive Reduction Theory) ప్రతిపాదించిన వారు?",
+            options: ["సి.ఎల్. హల్", "మాస్లో", "మెక్ క్లిలాండ్", "ఫ్రాయిడ్"],
+            correct: 0
+        },
+        {
+            q: "పియాజే ప్రకారం, 'అహం కేంద్రీకృత ఆలోచన' (Egocentrism) ఏ దశకు చెందిన ప్రధాన లక్షణం?",
+            options: ["ఇంద్రియ చాలక దశ", "పూర్వ ప్రచాలక దశ", "మూర్త ప్రచాలక దశ", "అమూర్త ప్రచాలక దశ"],
+            correct: 1
+        },
+        {
+            q: "షెల్డన్ వర్గీకరణలో 'మిసోమార్ఫిక్' రకం వ్యక్తుల మూర్తిమత్వ లక్షణం ఏమిటి?",
+            options: ["చురుకైనవారు మరియు సాహసవంతులు", "సిగ్గు మరియు భయస్తులు", "తిండిపోతు మరియు ఆనందమయులు", "సోమరితనము"],
+            correct: 0
+        },
+        {
+            q: "ఉపాధ్యాయుడు ఒక విద్యార్థికి బహుమతిని ఇచ్చి పునర్బలనం చేయడం ఏ ప్రేరణా రకానికి చెందుతుంది?",
+            options: ["అంతర్గత ప్రేరణ", "బాహ్య ప్రేరణ", "నిరంతర ప్రేరణ", "ఏదీ కాదు"],
+            correct: 1
+        },
+        {
+            q: "ఒక వ్యక్తి తన లక్ష్యాలను సాధించలేకపోయినప్పుడు, ఆ లక్ష్యాన్నే తక్కువ చేసి మాట్లాడటం ఏ రక్షక తంత్రం?",
+            options: ["హేతుకీకరణ (Rationalization)", "ప్రక్షేపణం", "విస్థాపనం", "పరిహారం"],
+            correct: 0
+        },
+        {
+            q: "వైగోట్స్కీ ప్రకారం, పిల్లల వికాసం దేనిపై ఎక్కువగా ఆధారపడి ఉంటుంది?",
+            options: ["సంస్కృతి మరియు సామాజిక పరస్పర చర్యలు", "శారీరక పెరుగుదల", "జన్యుపరమైన అంశాలు", "బట్టీ అభ్యసనం"],
+            correct: 0
+        },
+        {
+            q: "కోల్‌బర్గ్ సిద్ధాంతంలో 'సార్వత్రిక నైతిక సూత్రాల ధోరణి' ఏ స్థాయికి చెందినది?",
+            options: ["సంప్రదాయ పూర్వ స్థాయి", "సంప్రదాయ స్థాయి", "సంప్రదాయానంతర స్థాయి", "ఏదీ కాదు"],
+            correct: 2
+        },
+        {
+            q: "క్రింది వారిలో 'మూర్తిమత్వ ప్రక్షేపక పరీక్ష' కానిది ఏది?",
+            options: ["TAT", "SCT", "Inkblot Test", "16 PF Questionnaire"],
+            correct: 3
+        },
+        {
+            q: "హిప్పోక్రెటిస్ వర్గీకరణ ప్రకారం 'కోపిష్టి' స్వభావం గల వ్యక్తులు ఏ రకానికి చెందినవారు?",
+            options: ["శోలేరిక్ (Choleric)", "మెలాంకోలిక్", "ఫ్లెగ్మాటిక్", "సాంగ్వైన్"],
+            correct: 0
+        },
+        {
+            q: "ప్రేరణలో 'సాధనా ప్రేరణ' (Achievement Motivation) గురించి వివరించిన వారు?",
+            options: ["మెక్ క్లిలాండ్", "అట్కిన్ సన్", "పై ఇద్దరూ", "ఎవరూ కాదు"],
+            correct: 2
+        },
+        {
+            q: "అభ్యసన బదలాయింపులో 'సమరూప మూలకాల సిద్ధాంతాన్ని' ప్రతిపాదించిన వారు?",
+            options: ["థోర్న్ డైక్", "జుడ్", "బాగ్లే", "కోహ్లర్"],
+            correct: 0
+        },
+        {
+            q: "ఎరిక్సన్ ప్రకారం 'సాన్నిహిత్యం vs ఒంటరితనం' ఏ వయస్సులో కనిపిస్తుంది?",
+            options: ["12-18 ఏళ్లు", "20-30 ఏళ్లు (Young Adulthood)", "30-60 ఏళ్లు", "60 పైన"],
+            correct: 1
+        },
+        {
+            q: "పియాజే ప్రకారం 'వస్తు స్థిరత్వ భావన' ఏ దశ అంత్య భాగంలో ఏర్పడుతుంది?",
+            options: ["ఇంద్రియ చాలక దశ", "పూర్వ ప్రచాలక దశ", "మూర్త ప్రచాలక దశ", "అమూర్త ప్రచాలక దశ"],
+            correct: 0
+        },
+        {
+            q: "వ్యక్తి తన వైఫల్యానికి కారణం వెతకలేక, సంబంధం లేని వస్తువులపై కోపాన్ని ప్రదర్శించడం?",
+            options: ["విస్థాపనం", "దమనం", "ప్రక్షేపణం", "పరిహారం"],
+            correct: 0
+        },
+        {
+            q: "మూర్తిమత్వ లక్షణ సిద్ధాంతకర్తలలో ముఖ్యులు ఎవరు?",
+            options: ["ఆల్ పోర్ట్ మరియు కాటెల్", "ఫ్రాయిడ్ మరియు ఆడ్లర్", "పియాజే మరియు వైగోట్స్కీ", "వాట్సన్ మరియు స్కిన్నర్"],
+            correct: 0
+        },
+        {
+            q: "ప్రేరణా చక్రంలో 'ఉత్తేజం' దేని తర్వాత వస్తుంది?",
+            options: ["అవసరం", "ప్రేరకం (Drive)", "లక్ష్యం", "సంతృప్తి"],
+            correct: 1
+        },
+        {
+            q: "కోల్‌బర్గ్ ప్రకారం 'శిక్షా-విధేయత' ధోరణి ఏ స్థాయిలో ఉంటుంది?",
+            options: ["సంప్రదాయ పూర్వ స్థాయి", "సంప్రదాయ స్థాయి", "సంప్రదాయానంతర స్థాయి", "ఏదీ కాదు"],
+            correct: 0
+        },
+        {
+            q: "బాల్య దశలో పిల్లవాడు బొమ్మలతో ఆడుకుంటూ వాటికి ప్రాణం ఉందని అనుకోవడం?",
+            options: ["నిర్జీవ వస్తువాదం (Animism)", "అహం కేంద్రక వాదం", "విపర్యాత్మక భావన", "వస్తు స్థిరత్వ భావన"],
+            correct: 0
+        },
+        {
+            q: "షెల్డన్ ప్రకారం 'ఎక్టోమార్ఫిక్' వ్యక్తుల శరీర స్వభావం ఎలా ఉంటుంది?",
+            options: ["సన్నగా మరియు బలహీనంగా", "లావుగా మరియు మెత్తగా", "బలంగా మరియు దృఢంగా", "పొట్టిగా మరియు గుండ్రంగా"],
+            correct: 0
+        },
+        {
+            q: "రక్షణ తంత్రాలలో అత్యంత ఉన్నతమైనదిగా పరిగణించబడేది ఏది?",
+            options: ["ఉదాత్తీకరణం (Sublimation)", "దమనం", "ప్రతిచర్య నిర్మితి", "విస్థాపనం"],
+            correct: 0
+        },
+        {
+            q: "వైగోట్స్కీ ప్రవేశపెట్టిన 'MKO' అనగా ఏమిటి?",
+            options: ["More Knowledgeable Other", "Mental Knowledge Organization", "Moral Knowledge Order", "Most Known Object"],
+            correct: 0
+        },
+        {
+            q: "ఎరిక్సన్ సిద్ధాంతంలో మొత్తం ఎన్ని మనోసాంఘిక వికాస దశలు ఉన్నాయి?",
+            options: ["4", "6", "8", "10"],
+            correct: 2
+        },
+        {
+            q: "పియాజే ప్రకారం 'పరిరక్షణ భావన' (Conservation) ఏ దశలో సిద్ధిస్తుంది?",
+            options: ["ఇంద్రియ చాలక దశ", "పూర్వ ప్రచాలక దశ", "మూర్త ప్రచాలక దశ", "అమూర్త ప్రచాలక దశ"],
+            correct: 2
+        },
+        {
+            q: "ఒక విద్యార్థి టీచర్ తిడతారని భయపడి హోంవర్క్ చేయడం ఏ ప్రేరణ?",
+            options: ["అంతర్గత ప్రేరణ", "బాహ్య ప్రేరణ", "సాధనా ప్రేరణ", "ఏదీ కాదు"],
+            correct: 1
+        },
+        {
+            q: "యుంగ్ వర్గీకరణ ప్రకారం సంఘ విరోధులు, స్వార్థపరులు ఏ వర్గానికి చెందుతారు?",
+            options: ["అంతర్ముఖులు", "బహిర్ముఖులు", "ఉభయముఖులు", "ఏదీ కాదు"],
+            correct: 1
+        },
+        {
+            q: "మానవతావాద సిద్ధాంతకర్త అని ఎవరిని పిలుస్తారు?",
+            options: ["కార్ల్ రోజర్స్ మరియు అబ్రహం మాస్లో", "ఫ్రాయిడ్", "స్కిన్నర్", "వాట్సన్"],
+            correct: 0
+        },
+        {
+            q: "అభ్యసన బదలాయింపులో 'సాధారణీకరణ సిద్ధాంతాన్ని' ఇచ్చిన వారు?",
+            options: ["చార్లెస్ జుడ్", "బాగ్లే", "థోర్న్ డైక్", "స్పియర్ మన్"],
+            correct: 0
+        }
+    ];
+
+    let timer;
+    let timeLeft = 1800;
+
+    function startTimer() {
+        timer = setInterval(() => {
+            timeLeft--;
+            let mins = Math.floor(timeLeft / 60);
+            let secs = timeLeft % 60;
+            document.getElementById('timer').innerText = `Time Left: ${mins}:${secs < 10 ? '0' : ''}${secs}`;
+            if (timeLeft <= 0) { clearInterval(timer); submitQuiz(); }
+        }, 1000);
+    }
+
+    function renderQuestions() {
+        const container = document.getElementById('questions-container');
+        questions.forEach((q, index) => {
+            let optionsHtml = q.options.map((opt, i) => `
+                <div class="option-item">
+                    <label><input type="radio" name="q${index}" value="${i}"> ${opt}</label>
+                </div>
+            `).join('');
+            container.innerHTML += `<div class="question-card"><div class="question-text">${index + 1}. ${q.q}</div>${optionsHtml}</div>`;
+        });
+    }
+
+    function submitQuiz() {
+        clearInterval(timer);
+        let score = 0;
+        let reviewHtml = "";
+        questions.forEach((q, index) => {
+            const selected = document.querySelector(`input[name="q${index}"]:checked`);
+            const userAns = selected ? parseInt(selected.value) : -1;
+            const isCorrect = userAns === q.correct;
+            if (isCorrect) score++;
+            reviewHtml += `<div class="review-card ${isCorrect ? 'correct-card' : 'wrong-card'}">
+                <p><strong>Q${index + 1}:</strong> ${q.q}</p>
+                <p>Your Answer: ${userAns === -1 ? 'None' : q.options[userAns]}</p>
+                ${!isCorrect ? `<p style="color:green; font-weight:bold;">Correct Answer: ${q.options[q.correct]}</p>` : ''}
+            </div>`;
+        });
+        document.getElementById('quiz-area').style.display = 'none';
+        document.getElementById('result-section').style.display = 'block';
+        document.getElementById('score-val').innerText = `${((score/30)*100).toFixed(1)}%`;
+        document.getElementById('marks-summary').innerText = `You scored ${score} out of 30`;
+        document.getElementById('review-container').innerHTML = reviewHtml;
+        window.scrollTo(0,0);
+    }
+
+    window.onload = () => { renderQuestions(); startTimer(); };
+</script>
+</body>
+</html>
